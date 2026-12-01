@@ -511,7 +511,7 @@
    `(error ((,class (:foreground ,alert))))
 
    ;; line number colors
-   `(line-number ((t (:family "CPMono_v07" :98 height))))
+   `(line-number ((t (:family "CPMono_v07" :98 height :foregound ,black))))
    `(line-number-current-line ((,class (:foreground ,current-line-number))))
    
    ;; lsp

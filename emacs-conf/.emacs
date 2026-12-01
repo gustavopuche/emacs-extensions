@@ -224,8 +224,8 @@
       "macro:///OrgMode.Utilities.Reload(%I)")))
  '(package-selected-packages
    '(cmake-mode company-irony company-irony-c-headers dap-mode delight
-		dired-du doom-themes drag-stuff elf-mode flycheck
-		flycheck-irony graphviz-dot-mode helm helm-ag
+		dired-du doom-themes drag-stuff elf-mode emmet-mode
+		flycheck flycheck-irony graphviz-dot-mode helm helm-ag
 		helm-grepint helm-gtags helm-lsp helm-projectile
 		helm-roam helm-swoop highlight-numbers irony lsp-ui
 		magit mistty org-roam org-roam-ui org-sliced-images
@@ -236,7 +236,8 @@
  '(tool-bar-mode nil)
  '(tramp-default-proxies-alist nil)
  '(warning-suppress-log-types
-   '((files missing-lexbind-cookie "~/.emacs.d/lisp/text-order.el")
+   '((files missing-lexbind-cookie "~/.emacs.d/lisp/projectile-setup.el")
+     (files missing-lexbind-cookie "~/.emacs.d/lisp/text-order.el")
      (files missing-lexbind-cookie "~/.emacs.d/lisp/compile-tools.el")
      (files missing-lexbind-cookie "~/.emacs.d/lisp/helm-setup.el")
      (use-package) (use-package) (use-package)

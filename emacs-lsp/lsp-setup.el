@@ -34,6 +34,26 @@
   (lsp-perlnavigator-severity4 "info")
   (lsp-perlnavigator-severity5 "hint"))
 
+;; 1. Ensure Emacs can find pnpm binaries (needed if you launch GUI Emacs)
+(let ((pnpm-bin (expand-file-name "~/.local/share/pnpm")))
+  (setenv "PATH" (concat pnpm-bin path-separator (getenv "PATH")))
+  (add-to-list 'exec-path pnpm-bin))
+
+;; 2. Register emmet-ls with lsp-mode
+(with-eval-after-load 'lsp-mode
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection '("emmet-ls" "--stdio"))
+    :activation-fn (lsp-activate-on "html" "css" "scss" "less" "javascriptreact" "typescriptreact" "vue")
+    :priority -1          ;; Runs alongside your primary LSP (like html-ls, ts-ls, or css-ls)
+    :add-on? t            ;; Crucial: allows emmet-ls to run simultaneously with other servers
+    :server-id 'emmet-ls)))
+
+;; 3. Start lsp-mode automatically in your web buffers
+(add-hook 'html-mode-hook #'lsp-deferred)
+(add-hook 'css-mode-hook #'lsp-deferred)
+(add-hook 'web-mode-hook #'lsp-deferred)
+
 (use-package lsp-ui :ensure t)
 (use-package typescript-mode :ensure t)
 
