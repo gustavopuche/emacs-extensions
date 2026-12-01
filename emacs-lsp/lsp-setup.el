@@ -11,8 +11,12 @@
 (use-package lsp-mode
   :ensure t
   :hook ((perl-mode . lsp-deferred)
-         (cperl-mode . lsp-deferred))
+         (cperl-mode . lsp-deferred)
+	 (js-mode . lsp-deferred))
+  :commands (lsp lsp-deferred)
   :custom
+  ;; Explicitly point to your pnpm typescript-language-server binary
+  (lsp-clients-typescript-server (expand-file-name "~/.local/share/pnpm/typescript-language-server"))
   ;; Explicitly point to your pnpm perlnavigator binary
   (lsp-perlnavigator-executable (expand-file-name "~/.local/share/pnpm/perlnavigator"))
   ;; Optional: Disable Perl::LanguageServer so lsp-mode strictly uses PerlNavigator
@@ -33,6 +37,17 @@
   (lsp-perlnavigator-severity3 "warning")
   (lsp-perlnavigator-severity4 "info")
   (lsp-perlnavigator-severity5 "hint"))
+
+;; Optional, can run M-x lsp to start LSP manually
+(use-package js2-mode
+  :hook ((js2-mode . subword-mode)
+         (js2-mode . electric-pair-mode)
+         (js2-mode . completion-preview-mode)))
+
+;; Drop-down completions
+;; (use-package corfu
+;;   :ensure t
+;;   :hook ((prog-mode . corfu-mode)))
 
 ;; 1. Ensure Emacs can find pnpm binaries (needed if you launch GUI Emacs)
 (let ((pnpm-bin (expand-file-name "~/.local/share/pnpm")))

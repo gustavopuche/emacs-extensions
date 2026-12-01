@@ -189,6 +189,7 @@
   (define-key dired-mode-map (kbd "S-<f4>") 'helm-find-files)
   (define-key dired-mode-map (kbd "s") 'dired-sort)
   (define-key dired-mode-map (kbd ".") 'dired-omit-mode)
+  (define-key dired-mode-map (kbd "-") 'dired-create-empty-file)
   (define-key dired-mode-map (kbd "F")
   (lambda ()
     (interactive)
