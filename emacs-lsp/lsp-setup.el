@@ -12,15 +12,19 @@
   :ensure t
   :hook ((perl-mode . lsp-deferred)
          (cperl-mode . lsp-deferred)
-	 (js-mode . lsp-deferred))
+	 (js-mode . lsp-deferred)
+	 (js2-mode . lsp-deferred)
+         (typescript-mode . lsp-deferred)
+         (typescript-ts-mode . lsp-deferred)
+         (tsx-ts-mode . lsp-deferred))
   :commands (lsp lsp-deferred)
   :custom
-  ;; Explicitly point to your pnpm typescript-language-server binary
-  (lsp-clients-typescript-server (expand-file-name "~/.local/share/pnpm/typescript-language-server"))
+  ;; ;; Explicitly point to your pnpm typescript-language-server binary
+  ;; (lsp-clients-typescript-server (expand-file-name "~/.local/share/pnpm/typescript-language-server"))
   ;; Explicitly point to your pnpm perlnavigator binary
   (lsp-perlnavigator-executable (expand-file-name "~/.local/share/pnpm/perlnavigator"))
   ;; Optional: Disable Perl::LanguageServer so lsp-mode strictly uses PerlNavigator
-  (lsp-disabled-clients '(perl-ls))
+  (lsp-disabled-clients '(perl-ls ts-ls))
 ;; Enable Perl::Critic and Perl::Tidy (enabled by default in PerlNavigator)
   (lsp-perlnavigator-perlcritic-enabled t)
   (lsp-perlnavigator-perltidy-enabled t)
@@ -40,14 +44,11 @@
 
 ;; Optional, can run M-x lsp to start LSP manually
 (use-package js2-mode
+  :ensure t
+  :mode "\\.js\\'"
   :hook ((js2-mode . subword-mode)
          (js2-mode . electric-pair-mode)
          (js2-mode . completion-preview-mode)))
-
-;; Drop-down completions
-;; (use-package corfu
-;;   :ensure t
-;;   :hook ((prog-mode . corfu-mode)))
 
 ;; 1. Ensure Emacs can find pnpm binaries (needed if you launch GUI Emacs)
 (let ((pnpm-bin (expand-file-name "~/.local/share/pnpm")))
@@ -62,7 +63,15 @@
     :activation-fn (lsp-activate-on "html" "css" "scss" "less" "javascriptreact" "typescriptreact" "vue")
     :priority -1          ;; Runs alongside your primary LSP (like html-ls, ts-ls, or css-ls)
     :add-on? t            ;; Crucial: allows emmet-ls to run simultaneously with other servers
-    :server-id 'emmet-ls)))
+    :server-id 'emmet-ls))
+  ;; Register TypeScript 7's native Go LSP server
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection
+                     (list (expand-file-name "~/.local/share/pnpm/bin/tsc") "--lsp" "--stdio"))
+    :activation-fn (lsp-activate-on "typescript" "typescriptreact" "javascript" "javascriptreact")
+    :priority 1
+    :server-id 'ts7-native)))
 
 ;; 3. Start lsp-mode automatically in your web buffers
 (add-hook 'html-mode-hook #'lsp-deferred)

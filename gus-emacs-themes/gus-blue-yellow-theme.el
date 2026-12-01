@@ -235,6 +235,9 @@
    `(nxml-attribute-local-name ((,class(:foregound ,orange))))
    `(nxml-attribute-value ((,class(:foreground ,white))))
    `(nxml-attribute-value-delimiter ((,class(:foreground ,purple))))
+
+   ;;;;; javascript
+   `(js2-object-property ((,class(:foreground ,pink))))
    
    ;; Emacs interface
    `(cursor ((,class (:background ,orange))))

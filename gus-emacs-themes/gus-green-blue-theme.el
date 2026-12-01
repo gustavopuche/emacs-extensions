@@ -261,6 +261,9 @@
    `(nxml-attribute-value ((,class(:foreground ,white))))
    `(nxml-attribute-value-delimiter ((,class(:foreground ,purple))))
     
+   ;;;;; javascript
+   `(js2-object-property ((,class(:foregound ,pink))))
+    
    ;; Emacs interface
    `(cursor ((,class (:background ,cursor))))
    `(fringe ((,class (:foregound ,yellow))))
