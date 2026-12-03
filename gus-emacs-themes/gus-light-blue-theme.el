@@ -47,7 +47,7 @@
        (red		    "#f2241f")
        (sandy		    "sandy brown")
        (violet		    "#b9c6ff")
-       (yellow		    "#ffff7f")
+       (yellow		    "#ffff33")
        (yellow-dark	    "yellow")
        (white		    "#ffffff")
        (selection	    "#ffaa00")
@@ -65,6 +65,7 @@
        (current-line-number keyword)
        (mode-line-bg        "PaleGoldenrod")
        (type pink)
+       (variable            "dodger blue")
        (warning pink)
 
        ;; Ediff colors.
@@ -128,7 +129,7 @@
    `(font-lock-punctuation-face ((,class (:foreground "magenta"))))
    `(font-lock-string-face ((,class (:foreground ,string))))
    `(font-lock-type-face ((,class (:foreground "#ffff33"))))
-   `(font-lock-variable-name-face ((,class (:foreground "dodger blue"))))
+   `(font-lock-variable-name-face ((,class (:foreground ,variable))))
    `(font-lock-warning-face ((,class (:foreground "orange red" :weight bold))))
    '(hi-yellow ((t (:background "yellow" :foreground "black"))))
    '(hi-pink ((t (:background "pink" :foreground "black"))))
@@ -140,8 +141,10 @@
 
 
    ;; dired.
-   `(dired-directory ((t (:bold t :foreground ,yellow :weight bold))))
+   `(dired-directory ((t (:bold t :foreground ,directory :weight bold))))
    `(dired-header ((t (:bold t :foreground ,yellow-dark :weight bold))))
+   `(diredp-dir-name ((t (:bold t :background nil :foreground ,directory :weight bold))))
+   `(diredp-dir-priv ((t (:bold t :background nil :foreground ,directory :weight bold))))
 
    ;; helm.
    `(helm-lsp-diag-warning ((t (:foreground ,warning :weight bold))))
@@ -187,7 +190,7 @@
    `(lsp-headerline-breadcrumb-path-warning-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
    `(lsp-headerline-breadcrumb-project-prefix-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
    `(lsp-headerline-breadcrumb-separator-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face :foreground ,green))))
-   `(lsp-headerline-breadcrumb-symbols-error-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face :foreground ,yellow))))
+   `(lsp-headerline-breadcrumb-symbols-error-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face :foreground ,variable))))
    `(lsp-headerline-breadcrumb-symbols-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
    `(lsp-headerline-breadcrumb-symbols-hint-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
    `(lsp-headerline-breadcrumb-symbols-info-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
