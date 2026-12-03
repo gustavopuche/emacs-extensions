@@ -30,7 +30,7 @@
 
 (let* ((class '((class color) (min-colors 89)))
        (256color (eq (display-color-cells (selected-frame)) 256))
-       (background          "DodgerBlue")
+       (background          "LightBlue")
        (current-line (if 256color "#121212" "#14151E"))
        (block-background (if 256color "#262626" "#1F2232"))
        (aqua		    "#00ecff")
@@ -38,7 +38,7 @@
        (blue		    "#4f97d7")
        (coral		    "coral")
        (cyan		    "cyan")
-       (green		    "chartreuse")
+       (green		    "ForestGreen")
        (lime		    "lime green")
        (magenta		    "#a31db1")
        (orange		    "#ffbb88")
@@ -54,15 +54,16 @@
        (foreground	    "#eaeaea")
        (comment		    "#d6d8d6")
        (executable	    "#ffa0aa")
-       (directory	    "cyan")
+       (directory	    yellow)
        (modified	    "gold")
        (alert		    "light pink")
        (constant	    "lightyellow")
-       (keyword		    "cyan")
+       (keyword		    "tomato")
        (inactive	    "navajo white")
        (function	    "yellow")
        (string              "orange red")
-       (current-line-number "#ffd700")
+       (current-line-number keyword)
+       (mode-line-bg        "PaleGoldenrod")
        (type pink)
        (warning pink)
 
@@ -95,9 +96,9 @@
    `(rainbow-delimiters-mismatched-face ((,class(:weight bold))))
    ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
    
-   `(default ((,class (:background "LightBlue" :foreground "black"))))
+   `(default ((,class (:background ,background :foreground "black"))))
    `(cursor ((,class (:background "red"))))
-   `(fringe ((,class (:background "gray85"))))
+   `(fringe ((,class (:background ,background))))
    ;; Highlighting faces
    `(highlight ((,class (:background "cyan" :foreground "black"))))
    `(highlight-numbers-number ((,class (:foreground "white"))))
@@ -108,9 +109,14 @@
    `(query-replace ((,class (:inherit isearch :background "white" :foreground "black"))))
    `(match ((,class (:background "SkyBlue"))))
    ;; Mode line faces
-   `(mode-line ((,class (:background "PaleGoldenrod" :foreground "black" :box (:line-width -1 :style released-button)))))
-   `(mode-line-buffer-id ((,class (:overline "red" :underline "red"))))
-   `(mode-line-inactive ((,class (:inherit mode-line :background "LightGray" :foreground "grey20" :box (:line-width -1 :color "grey75") :weight light))))
+   `(mode-line ((,class (:background ,mode-line-bg :foreground "black" :box (:line-width -1 :style released-button)))))
+   `(mode-line-inactive ((,class (:inherit mode-line
+                                           :foreground ,inactive
+                                           :background ,current-line :weight normal
+                                           :box (:line-width 1 :color ,foreground)))))
+   `(mode-line-emphasis ((,class (:foreground ,foreground :slant italic))))
+   `(mode-line-highlight ((,class (:foreground ,"black" :background ,yellow :box nil))))
+   `(header-line ((,class (:inherit mode-line :foreground ,keyword :background nil))))
    ;; Escape and prompt faces
    `(escape-glyph ((,class (:background "gold" :foreground "blue" :box (:line-width 1 :color "blue" :style released-button)))))
    `(homoglyph ((,class (:background "gold" :foreground "blue" :box (:line-width 1 :color "blue" :style released-button)))))
@@ -118,7 +124,7 @@
    `(font-lock-builtin-face ((,class (:foreground "#b35caf"))))
    `(font-lock-constant-face ((,class (:foreground "deep pink"))))
    `(font-lock-function-name-face ((,class (:foreground "purple"))))
-   `(font-lock-keyword-face ((,class (:foreground "tomato"))))
+   `(font-lock-keyword-face ((,class (:foreground ,keyword))))
    `(font-lock-punctuation-face ((,class (:foreground "magenta"))))
    `(font-lock-string-face ((,class (:foreground ,string))))
    `(font-lock-type-face ((,class (:foreground "#ffff33"))))
@@ -132,9 +138,85 @@
    '(lsp-face-highlight-textual ((t (:background "yellow" :foreground "black"))))
    '(lsp-face-highlight-write ((t (:background "red" :foreground "black"))))
 
+
+   ;; dired.
+   `(dired-directory ((t (:bold t :foreground ,yellow :weight bold))))
+   `(dired-header ((t (:bold t :foreground ,yellow-dark :weight bold))))
+
+   ;; helm.
+   `(helm-lsp-diag-warning ((t (:foreground ,warning :weight bold))))
+   `(helm-source-header ((t (:foreground ,keyword))))
+   `(helm-swoop-line-number-face ((t (:foreground ,green))))
+   `(helm-etags-file ((t (:foreground ,cyan))))
+   `(helm-gtags-file ((t (:foreground ,cyan))))
+   `(helm-selection ((t (:background ,orange :foreground ,white))))
+   `(helm-selection-line ((t (:background ,yellow :foreground ,black))))
+   `(helm-buffer-size ((,class (:foreground ,pink))))
+   `(helm-buffer-process ((,class (:foreground ,directory))))
+   `(helm-buffer-file ((,class (:foreground ,directory))))
+   `(helm-ff-executable ((,class (:foreground ,executable))))
+   `(helm-ff-file-extension ((,class (:foreground ,yellow))))
+   `(helm-ff-directory ((,class (:foreground ,directory))))
+   `(helm-ff-dotted-directory ((,class (:foreground ,directory))))
+   `(helm-swoop-target-line-block-face ((,class (:foreground ,"black" :background ,"yellow"))))
+   `(helm-swoop-target-line-face ((,class (:background ,"yellow" :foreground ,"black"))))
+   `(helm-swoop-target-word-face ((,class (:background ,"yellow" :foreground ,"black"))))
+
+   ;; treemacs.
+   `(treemacs-git-modified-face ((,class (:foreground ,modified))))
+   `(treemacs-git-ignored-face ((,class (:foreground ,pink))))
+   `(treemacs-fringe-indicator-face ((,class (:foreground ,directory))))
+   `(treemacs-directory-face ((,class (:foreground ,directory))))
+   `(treemacs-all-the-icons-file-face ((,class (:foreground ,keyword))))
+   `(treemacs-all-the-icons-root-face ((,class (:foreground ,green))))
+   `(treemacs-root-face ((,class (:foreground ,black))))
+
+   `(error ((,class (:foreground ,alert))))
+
+   ;; lsp
+   `(lsp-ui-peek-highlight ((,class (:foreground ,white :background ,selection))))
+   `(lsp-face-highlight-read ((,class (:foreground ,white :background ,coral))))
+   `(lsp-face-highlight-write ((,class (:foreground ,white :background ,sandy))))
+   `(lsp-face-highlight-textual ((,class (:foreground ,white :background ,orange))))
+   `(lsp-headerline ((,class (:inherit mode-line :foreground ,orange :background,black))))
+   `(lsp-headerline-breadcrumb-deprecated-face ((,class (:inherit lsp-headerline :foreground ,keyword :bold t :weight bold :height 1.20))))
+   `(lsp-headerline-breadcrumb-path-error-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
+   `(lsp-headerline-breadcrumb-path-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
+   `(lsp-headerline-breadcrumb-path-hint-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
+   `(lsp-headerline-breadcrumb-path-info-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
+   `(lsp-headerline-breadcrumb-path-warning-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
+   `(lsp-headerline-breadcrumb-project-prefix-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face))))
+   `(lsp-headerline-breadcrumb-separator-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face :foreground ,green))))
+   `(lsp-headerline-breadcrumb-symbols-error-face ((,class (:inherit lsp-headerline-breadcrumb-deprecated-face :foreground ,yellow))))
+   `(lsp-headerline-breadcrumb-symbols-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
+   `(lsp-headerline-breadcrumb-symbols-hint-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
+   `(lsp-headerline-breadcrumb-symbols-info-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
+   `(lsp-headerline-breadcrumb-symbols-warning-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
+   `(lsp-headerline-breadcrumb-unknown-project-prefix-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-error-face))))
+   
+   ;;flycheck.
+   `(flycheck-fringe-warning ((t (:foreground ,yellow :weight bold))))
+   `(flycheck-error ((t (:underline (:color ,red :style wave :position wave) :background ,background))))
+   `(flycheck-info ((t (:underline (:color ,green :style wave :position wave) :background ,background))))
+   `(flycheck-warning ((t (:underline (:color ,warning :style wave :position wave) :background ,background))))
+
+   ;; compilation colors.
+   `(compilation-error ((t (:foreground ,warning :weight bold))))
+   `(compilation-warning ((t (:foreground ,warning :weight bold))))
+
+   ;; line number colors
+   `(line-number ((t (:family "CPMono_v07" :98 height))))
+   `(line-number-current-line ((,class (:foreground ,current-line-number))))
+   
+   ;; power line
+   `(powerline-active2 ((t (:background ,mode-line-bg :foreground ,green))))
+
    ;; Compilation faces
    `(next-error ((,class (:inherit region :background "SkyBlue"))))
-   
+
+   ;; which-hey.
+   `(which-key-group-description-face ((t (:foreground ,yellow :weight bold))))
+
    '(vc-annotate-face-383a42 ((t (:background "gray" :foreground "black"))))))
    
 (provide-theme 'gus-light-blue)

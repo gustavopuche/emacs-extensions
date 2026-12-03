@@ -28,9 +28,6 @@
 
 ;;; Code:
 
-;; Fix rainbow delimiters and other staff.
-(require 'doom-themes-base)
-
 ;; Setting operators.
 (defface font-lock-operator-face
   '((t :foreground "red"
@@ -99,7 +96,7 @@
        (keyword		    "cyan")
        (inactive	    "navajo white")
        (function	    "yellow")
-       (current-line-number "#ffd700")
+       (current-line-number yellow)
        (type pink)
        (warning pink)
 
