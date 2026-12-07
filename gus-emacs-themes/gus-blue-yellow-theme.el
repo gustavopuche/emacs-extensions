@@ -96,6 +96,7 @@
        (keyword		    "cyan")
        (inactive	    "navajo white")
        (function	    "yellow")
+       (mode-line-bg        "gray")
        (current-line-number yellow)
        (type pink)
        (warning pink)
@@ -290,10 +291,10 @@
    `(isearch-lazy-highlight-face ((t (:foreground "#feaa51" :background "white" :inverse-video t))))
    `(italic ((t (:italic t :slant italic))))
    `(menu ((t (:background "gray" :foreground "black"))))
-   `(modeline ((t (:background "gray" :foreground "black" :box (:line-width 2 :style released-button)))))
-   `(modeline-buffer-id ((t (:background "gray" :foreground "black" :box (:line-width 2 :style released-button)))))
-   `(modeline-mousable ((t (:background "gray" :foreground "black" :box (:line-width 2 :style released-button)))))
-   `(modeline-mousable-minor-mode ((t (:background "gray" :foreground "black" :box (:line-width 2 :style released-button)))))
+   `(modeline ((t (:background ,mode-line-bg :foreground "black" :box (:line-width 2 :style released-button)))))
+   `(modeline-buffer-id ((t (:background ,mode-line-bg :foreground "black" :box (:line-width 2 :style released-button)))))
+   `(modeline-mousable ((t (:background ,mode-line-bg :foreground "black" :box (:line-width 2 :style released-button)))))
+   `(modeline-mousable-minor-mode ((t (:background ,mode-line-bg :foreground "black" :box (:line-width 2 :style released-button)))))
    `(mouse ((t (:background "white"))))
    `(shadow ((t (:foreground ,pink))))
 
@@ -455,7 +456,7 @@
    `(compilation-warning ((t (:foreground ,warning :weight bold))))
 
    ;; power line
-   `(powerline-active2 ((t (:foreground ,green))))
+   `(powerline-active2 ((t (:background ,mode-line-bg :foreground ,green))))
    
    ;; terminal colors
    `(term-color-blue ((t (:foreground ,yellow))))
