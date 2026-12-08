@@ -66,6 +66,7 @@
        (mode-line-bg        "PaleGoldenrod")
        (type pink)
        (variable            "dodger blue")
+       (power-active1-bg    "gray11")
        (warning pink)
 
        ;; Ediff colors.
@@ -212,6 +213,7 @@
    `(line-number-current-line ((,class (:foreground ,current-line-number))))
    
    ;; power line
+   `(powerline-active1 ((t (:background ,power-active1-bg :foreground ,background))))
    `(powerline-active2 ((t (:background ,mode-line-bg :foreground ,green))))
 
    ;; Compilation faces
