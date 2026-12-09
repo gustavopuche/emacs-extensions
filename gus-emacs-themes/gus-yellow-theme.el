@@ -70,6 +70,13 @@
        (white "#ffffff")
        (yellow  "yellow4")
        (yellow-dark "yellow")
+       (mode-line-bg "light salmon")
+       (mode-line-fg "dark green")
+       (mode-line-buffer-fg "blue4")
+       (mode-line-mousable-fg "firebrick")
+       (mode-line-mousable-minor-fg "green4")
+       (powerline-inactive1-fg "gray11")
+       (powerline-inactive2-fg "gray20")
        )
 
   (custom-theme-set-faces
@@ -79,7 +86,6 @@
    `(cursor ((t (:bold t :background ,blue :foreground ,background))))
    `(text-cursor ((t (:bold t :background ,blue :foreground ,background))))
    `(border ((t (:foregound "black"))))
-   `(region ((,class (:foreground ,selection :background ,selection))))
    `(highlight ((,class (:foregound ,white :background ,selection))))
 
    `(hi-yellow ((t (:background "yellow" :foreground "black"))))
@@ -87,7 +93,7 @@
    `(hi-green ((t (:background "green" :foreground "black"))))
    `(hi-blue ((t (:background "cyan" :foreground "black"))))
 
-   `(region ((t (:foreground ,selection :inverse-video t))))
+   ;; `(region ((t (:foreground ,selection :inverse-video t))))
 
    `(blue ((t (:bold t :foreground "blue"))))
    `(bold ((t (:foreground "black"))))
@@ -144,10 +150,10 @@
    `(message-headers ((t (:bold t :foreground "black"))))
    `(message-highlighted-header-contents ((t (:bold t :foreground "blue"))))
    `(message-url ((t (nil))))
-   `(modeline ((t (:bold t :background "light salmon" :foreground "dark green"))))
-   `(modeline-buffer-id ((t (:bold t :background "light salmon" :foreground "blue4"))))
-   `(modeline-mousable ((t (:bold t :background "light salmon" :foreground "firebrick"))))
-   `(modeline-mousable-minor-mode ((t (:bold t :background "light salmon" :foreground "green4"))))
+   `(modeline ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-fg))))
+   `(modeline-buffer-id ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-buffer-fg))))
+   `(modeline-mousable ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-mousable-fg))))
+   `(modeline-mousable-minor-mode ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-mousable-minor-fg))))
    `(pointer ((t (:bold t :foreground "red"))))
    `(primary-selection ((t (:bold t :background "medium sea green"))))
    ;; `(red ((t (:bold t :foreground "red"))))
@@ -164,7 +170,7 @@
    `(vertical-divider ((t (:bold t))))
    `(widget-button-face ((t (nil))))
    `(widget-button-pressed-face ((t (:bold t :foreground "red"))))
-   `(widget-documentation-face ((t (:bold t :foreground "dark green"))))
+   `(widget-documentation-face ((t (:bold t :foreground ,mode-line-fg))))
    `(widget-field-face ((t (:bold t :background "gray85"))))
    `(widget-inactive-face ((t (:bold t :foreground "dim gray"))))
    ;; `(x-face ((t (:bold t :foreground "black"))))
@@ -282,6 +288,12 @@
 				:foreground ,black
 				:inherit org-extra-emphasis
 				))))
+
+   ;; power line
+   `(powerline-inactive1 ((t (:background ,powerline-inactive1-fg :foreground ,background))))
+   `(powerline-inactive2 ((t (:background ,powerline-inactive2-fg :foreground ,background))))
+
+   
    `(vc-annotate-face-383a42 ((t (:background "gray" :foreground "black"))))))
 
 ;;;###autoload

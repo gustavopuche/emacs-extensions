@@ -1,7 +1,7 @@
 (use-package treemacs-all-the-icons  :ensure t)
 (use-package powerline :ensure t)
 
-(load-theme 'gus-light-blue t)
+(load-theme 'gus-yellow t)
 
 ;; Use variable width font faces in current buffer
 (defun msx-face-mode ()
