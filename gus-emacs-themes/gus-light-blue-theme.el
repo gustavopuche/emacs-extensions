@@ -63,10 +63,15 @@
        (function	    "purple")
        (string              "orange red")
        (current-line-number keyword)
-       (mode-line-bg        "PaleGoldenrod")
        (type pink)
        (variable            "dodger blue")
-       (power-active1-bg    "gray11")
+       (mode-line-bg "light salmon")
+       (mode-line-fg "dark green")
+       (mode-line-buffer-fg "blue4")
+       (mode-line-mousable-fg "firebrick")
+       (mode-line-mousable-minor-fg "green4")
+       (powerline-inactive1-fg "gray11")
+       (powerline-inactive2-fg "gray20")
        (warning pink)
 
        ;; Ediff colors.
@@ -103,21 +108,13 @@
    `(fringe ((,class (:background ,background))))
    ;; Highlighting faces
    `(highlight ((,class (:background "cyan" :foreground "black"))))
-   `(highlight-numbers-number ((,class (:foreground "white"))))
+   `(highlight-numbers-number ((,class (:foreground ,white))))
    `(region ((,class (:background "MediumAquamarine"))))
-   `(secondary-selection ((,class (:background "white" :foreground "black"))))
+   `(secondary-selection ((,class (:background ,white :foreground "black"))))
    `(isearch ((,class (:background "green" :foreground "Black"))))
    `(lazy-highlight ((,class (:background "dark turquoise"))))
-   `(query-replace ((,class (:inherit isearch :background "white" :foreground "black"))))
+   `(query-replace ((,class (:inherit isearch :background ,white :foreground "black"))))
    `(match ((,class (:background "SkyBlue"))))
-   ;; Mode line faces
-   `(mode-line ((,class (:background ,mode-line-bg :foreground "black" :box (:line-width -1 :style released-button)))))
-   `(mode-line-inactive ((,class (:inherit mode-line
-                                           :foreground ,inactive
-                                           :background ,current-line :weight normal
-                                           :box (:line-width 1 :color ,foreground)))))
-   `(mode-line-emphasis ((,class (:foreground ,foreground :slant italic))))
-   `(mode-line-highlight ((,class (:foreground ,"black" :background ,yellow :box nil))))
    `(header-line ((,class (:inherit mode-line :foreground ,keyword :background nil))))
    ;; Escape and prompt faces
    `(escape-glyph ((,class (:background "gold" :foreground "blue" :box (:line-width 1 :color "blue" :style released-button)))))
@@ -213,9 +210,15 @@
    `(line-number ((t (:family "CPMono_v07" :98 height))))
    `(line-number-current-line ((,class (:foreground ,current-line-number))))
    
-   ;; power line
-   `(powerline-active1 ((t (:background ,power-active1-bg :foreground ,background))))
-   `(powerline-active2 ((t (:background ,mode-line-bg :foreground ,green))))
+   ;; mode & power line
+   `(modeline ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-fg box: nil))))
+   `(modeline-buffer-id ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-buffer-fg))))
+   `(modeline-mousable ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-mousable-fg))))
+   `(modeline-mousable-minor-mode ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-mousable-minor-fg))))
+   `(powerline-active1 ((t (:background ,powerline-inactive1-fg :foreground ,white))))
+   `(powerline-active2 ((t (:background ,powerline-inactive2-fg :foreground ,white))))
+   `(powerline-inactive1 ((t (:background ,powerline-inactive1-fg :foreground ,background))))
+   `(powerline-inactive2 ((t (:background ,powerline-inactive2-fg :foreground ,background))))
 
    ;; Compilation faces
    `(next-error ((,class (:inherit region :background "SkyBlue"))))
