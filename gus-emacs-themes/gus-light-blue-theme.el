@@ -163,6 +163,19 @@
    `(helm-swoop-target-line-face ((,class (:background ,"yellow" :foreground ,"black"))))
    `(helm-swoop-target-word-face ((,class (:background ,"yellow" :foreground ,"black"))))
 
+   ;; magit.
+   `(magit-diff-file-heading-selection ((,class (:foreground ,yellow))))
+   `(magit-diff-hunk-heading ((,class (:foreground ,white))))
+   `(magit-diff-hunk-heading-selection ((,class (:foreground ,yellow))))
+   `(magit-diffstat-removed ((,class (:foreground ,pink))))
+   `(magit-filename ((,class (:foreground ,yellow))))
+   `(magit-header-line ((,class (:foreground ,white))))
+   `(magit-branch-local ((,class (:foreground ,variable))))
+   `(magit-branch-remote ((,class (:foreground ,green))))
+   `(magit-section-heading ((,class (:foreground ,yellow))))
+   `(magit-tag ((,class (:foreground ,keyword))))
+   `(magit-section-highlight ((,class (:background ,aqua))))
+
    ;; treemacs.
    `(treemacs-git-modified-face ((,class (:foreground ,modified))))
    `(treemacs-git-ignored-face ((,class (:foreground ,pink))))
