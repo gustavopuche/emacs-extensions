@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 (define-minor-mode numbers-color-mode
   "Minor mode for highlighting numbers."
   :group 'smilingbuddha

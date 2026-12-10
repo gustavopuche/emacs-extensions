@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 (use-package dired-du :ensure t)
 ;; (use-package dired-iconq :ensure t)
 

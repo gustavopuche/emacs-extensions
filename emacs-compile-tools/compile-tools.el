@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; compile-tools.el --- Compile settings
 
 ;; Copiright (C) 2020 Gustavo Puche

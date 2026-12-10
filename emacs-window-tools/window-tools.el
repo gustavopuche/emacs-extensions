@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; window-tools.el --- Common operatios with emacs windos.
 
 ;; Copiright (C) 2020 Gustavo Puche

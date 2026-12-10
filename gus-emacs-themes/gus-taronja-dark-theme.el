@@ -1,4 +1,4 @@
-;;; tema-gus-taronja-dark-theme.el --- gus-taronja-dark-theme
+;;; tema-gus-taronja-dark-theme.el --- gus-taronja-dark-theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2001 by Tomas Cerha
 ;; Copyright (C) 2013 by Syohei YOSHIDA

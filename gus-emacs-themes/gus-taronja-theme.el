@@ -1,4 +1,4 @@
-;;; tema-gus-taronja.el --- gus-taronja-theme
+;;; tema-gus-taronja.el --- gus-taronja-theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2001 by Tomas Cerha
 ;; Copyright (C) 2013 by Syohei YOSHIDA

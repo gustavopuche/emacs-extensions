@@ -1,4 +1,4 @@
-;;; tema-gus-blue-yellow.el --- gus-blue-yellow-theme
+;;; tema-gus-blue-yellow.el --- gus-blue-yellow-theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2001 by Tomas Cerha
 ;; Copyright (C) 2013 by Syohei YOSHIDA

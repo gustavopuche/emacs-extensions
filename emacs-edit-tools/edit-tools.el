@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; edit-tools.el --- Special edit operatios,
 
 ;; Copiright (C) 2021 Gustavo Puche

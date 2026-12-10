@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; highlight-global.el --- package for highlighting multi symbols accross ALL buffers
 
 ;; Copyright 2013-2014 Glen Dai

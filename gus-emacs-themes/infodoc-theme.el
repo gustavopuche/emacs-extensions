@@ -1,4 +1,4 @@
-;;; infodoc-theme.el --- infodoc theme
+;;; infodoc-theme.el --- infodoc theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2000 by Frederic Giroud
 ;; Copyright (C) 2013 by Syohei YOSHIDA

@@ -1,4 +1,4 @@
-;;; tema-gus-orange-yellow.el --- gus-orange-yellow-theme
+;;; tema-gus-orange-yellow.el --- gus-orange-yellow-theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2001 by Tomas Cerha
 ;; Copyright (C) 2013 by Syohei YOSHIDA

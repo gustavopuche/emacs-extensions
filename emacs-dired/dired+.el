@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; dired+.el --- Extensions to Dired.   -*- lexical-binding:t -*-
 ;;
 ;; Filename: dired+.el

@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 (use-package company
   :delight
   :ensure t

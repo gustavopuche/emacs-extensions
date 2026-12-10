@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 (use-package treemacs-all-the-icons  :ensure t)
 (use-package powerline :ensure t)
 

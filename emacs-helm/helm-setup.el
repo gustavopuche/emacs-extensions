@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;; (require 'helm-config)
 (use-package helm :ensure t)
 

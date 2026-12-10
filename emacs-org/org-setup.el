@@ -1,6 +1,5 @@
-
+;; -*- lexical-binding: nil; -*-
 (require 'org)
-(require 'org-brain)
 
 (require 'ol-man) ;; Allows man links. e.g. [[man:printf][Printf Manual Page]]
 (require 'org-extra-emphasis)
@@ -127,14 +126,8 @@ PRIORITY may be one of the characters ?A, ?B, or ?C."
 
 ;; visual-line-mode active with latex-mode
 (add-hook 'text-mode-hook 'visual-line-mode)
-(add-hook 'org-brain-visualize-text-hook (lambda () (visual-line-mode 1)
-					   (org-display-inline-images)
-					   (setq tab-width 8)))
 (add-hook 'org-mode-hook (lambda () 
 			   (setq tab-width 8)))
-
-;; Add organizer.org file to agenda.
-(org-agenda-files '("~/org/brain/organizer.org"))
 
 (setq org-todo-keywords '((sequence "TODO(t!)" "DOING(o!)" "BLOCKED(b@)" "REVIEW(r!)" "BUG(b!)" "|" "DONE(d!)" "CANCELLED(c@)" "FIXED(f!)")))
 
@@ -249,26 +242,10 @@ and append them to debug.org."
                ("\\paragraph{%s}" . "\\paragraph*{%s}")
                ("\\subparagraph{%s}" . "\\subparagraph*{%s}")))
 
-(defun org-brain-insert-resource-icon (link)
-  "Insert an icon, based on content of org-mode LINK."
-  (insert (format "%s "
-                  (cond ((string-prefix-p "brain:" link)
-                         (all-the-icons-fileicon "brain"))
-                        ((string-prefix-p "info:" link)
-                         (all-the-icons-octicon "info"))
-                        ((string-prefix-p "help:" link)
-                         (all-the-icons-material "help"))
-                        ((string-prefix-p "http" link)
-                         (all-the-icons-icon-for-url link))
-                        (t
-                         (all-the-icons-icon-for-file link))))))
-
 (defun org-open-other-frame ()
   "Jump to bookmark in another frame. See `bookmark-jump' for more."
   (interactive)
   (let ((org-link-frame-setup (acons 'file 'find-file-other-frame org-link-frame-setup)))
     (org-open-at-point)))
-
-(add-hook 'org-brain-after-resource-button-functions #'org-brain-insert-resource-icon)
 
 (provide 'org-setup)

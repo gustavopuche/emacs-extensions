@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; text-order.el --- Selects menu meals for each day of month.
 
 ;; Copyright (C) 2018, Programes per a Casa.

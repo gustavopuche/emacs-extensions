@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; helm-ag.el --- The silver searcher with helm interface -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2017  Syohei YOSHIDA

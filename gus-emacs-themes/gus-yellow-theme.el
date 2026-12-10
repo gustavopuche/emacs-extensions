@@ -1,4 +1,4 @@
-;;; gus-yellow-theme.el --- yellow theme
+;;; gus-yellow-theme.el --- yellow theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2026 by Gustavo Puche
 

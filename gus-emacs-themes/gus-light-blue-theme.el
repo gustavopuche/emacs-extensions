@@ -1,4 +1,4 @@
-;;; gus-light-blue-theme.el --- Custom theme for faces
+;;; gus-light-blue-theme.el --- Custom theme for faces -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2011-2020 Free Software Foundation, Inc.
 
@@ -68,8 +68,7 @@
        (mode-line-bg "light salmon")
        (mode-line-fg "dark green")
        (mode-line-buffer-fg "blue4")
-       (mode-line-mousable-fg "firebrick")
-       (mode-line-mousable-minor-fg "green4")
+       (mode-line-inactive-bg "gray90")
        (powerline-inactive1-fg "gray11")
        (powerline-inactive2-fg "gray20")
        (warning pink)
@@ -115,7 +114,7 @@
    `(lazy-highlight ((,class (:background "dark turquoise"))))
    `(query-replace ((,class (:inherit isearch :background ,white :foreground "black"))))
    `(match ((,class (:background "SkyBlue"))))
-   `(header-line ((,class (:inherit mode-line :foreground ,keyword :background nil))))
+   `(header-line ((,class (:foreground ,keyword :background nil))))
    ;; Escape and prompt faces
    `(escape-glyph ((,class (:background "gold" :foreground "blue" :box (:line-width 1 :color "blue" :style released-button)))))
    `(homoglyph ((,class (:background "gold" :foreground "blue" :box (:line-width 1 :color "blue" :style released-button)))))
@@ -211,10 +210,10 @@
    `(line-number-current-line ((,class (:foreground ,current-line-number))))
    
    ;; mode & power line
-   `(modeline ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-fg box: nil))))
-   `(modeline-buffer-id ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-buffer-fg))))
-   `(modeline-mousable ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-mousable-fg))))
-   `(modeline-mousable-minor-mode ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-mousable-minor-fg))))
+   `(mode-line ((t (:bold t :background ,mode-line-bg :foreground ,mode-line-fg box: nil))))
+   `(mode-line-active ((t (:bold t :background ,mode-line-bg  :box nil))))
+   `(mode-line-buffer-id ((t (:bold t :foreground ,mode-line-buffer-fg :box nil))))
+   `(mode-line-inactive ((t (:bold t :background ,mode-line-inactive-bg :foreground ,powerline-inactive1-fg : :box nil))))
    `(powerline-active1 ((t (:background ,powerline-inactive1-fg :foreground ,white))))
    `(powerline-active2 ((t (:background ,powerline-inactive2-fg :foreground ,white))))
    `(powerline-inactive1 ((t (:background ,powerline-inactive1-fg :foreground ,background))))

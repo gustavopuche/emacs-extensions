@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; openwith.el --- Open files with external programs
 
 ;; Copyright (C) 2007  Markus Triska

@@ -1,3 +1,4 @@
+;; -*- lexical-binding: nil; -*-
 ;;; org-kanban.el --- kanban dynamic block for org-mode. -*- lexical-binding: t -*-
 ;; Copyright (C) 2016 Christian Köstlin
 
