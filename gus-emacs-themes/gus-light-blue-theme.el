@@ -71,6 +71,7 @@
        (mode-line-inactive-bg "gray90")
        (powerline-inactive1-fg "gray11")
        (powerline-inactive2-fg "gray20")
+       (section-highlight      aqua)
        (warning pink)
 
        ;; Ediff colors.
@@ -106,7 +107,7 @@
    `(cursor ((,class (:background "red"))))
    `(fringe ((,class (:background ,background))))
    ;; Highlighting faces
-   `(highlight ((,class (:background "cyan" :foreground "black"))))
+   `(highlight ((,class (:background ,section-highlight :foreground "black"))))
    `(highlight-numbers-number ((,class (:foreground ,white))))
    `(region ((,class (:background "MediumAquamarine"))))
    `(secondary-selection ((,class (:background ,white :foreground "black"))))
@@ -174,7 +175,7 @@
    `(magit-branch-remote ((,class (:foreground ,green))))
    `(magit-section-heading ((,class (:foreground ,yellow))))
    `(magit-tag ((,class (:foreground ,keyword))))
-   `(magit-section-highlight ((,class (:background ,aqua))))
+   `(magit-section-highlight ((,class (:background ,section-highlight))))
 
    ;; treemacs.
    `(treemacs-git-modified-face ((,class (:foreground ,modified))))
