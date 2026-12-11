@@ -9,39 +9,67 @@
 (use-package flycheck-irony :delight :ensure t)
 (use-package drag-stuff :delight :ensure t)
 (use-package which-key :delight :ensure t)
+(use-package js2-mode :delight :ensure t)
+
+(require 'cl-lib)
+
 (use-package lsp-mode
   :ensure t
   :hook ((perl-mode . lsp-deferred)
          (cperl-mode . lsp-deferred)
-	 (js-mode . lsp-deferred)
-	 (js2-mode . lsp-deferred)
+         (js-mode . lsp-deferred)
+         (js2-mode . lsp-deferred)
+         (js-ts-mode . lsp-deferred)
          (typescript-mode . lsp-deferred)
          (typescript-ts-mode . lsp-deferred)
          (tsx-ts-mode . lsp-deferred))
   :commands (lsp lsp-deferred)
   :custom
-  ;; ;; Explicitly point to your pnpm typescript-language-server binary
-  ;; (lsp-clients-typescript-server (expand-file-name "~/.local/share/pnpm/typescript-language-server"))
   ;; Explicitly point to your pnpm perlnavigator binary
   (lsp-perlnavigator-executable (expand-file-name "~/.local/share/pnpm/perlnavigator"))
-  ;; Optional: Disable Perl::LanguageServer so lsp-mode strictly uses PerlNavigator
-  (lsp-disabled-clients '(perl-ls ts-ls))
-;; Enable Perl::Critic and Perl::Tidy (enabled by default in PerlNavigator)
+  ;; Disable legacy JS/TS and Perl servers so ts7-native and PerlNavigator take over
+  (lsp-disabled-clients '(ts-ls volar-api volar-doc volar-html perl-ls jsts-ls))
+  ;; Enable Perl::Critic and Perl::Tidy
   (lsp-perlnavigator-perlcritic-enabled t)
   (lsp-perlnavigator-perltidy-enabled t)
-
-  ;; Optional: Specify custom config files (use expand-file-name; do not use ~/)
-  ;; If omitted, PerlNavigator defaults to ~/.perlcriticrc and ~/.perltidyrc
   (lsp-perlnavigator-perlcritic-profile (expand-file-name "~/.perlcriticrc"))
   (lsp-perlnavigator-perltidy-profile (expand-file-name "~/.perltidyrc"))
-
-  ;; Optional: Map Perl::Critic severity levels (1=brutal to 5=gentle) to Emacs diagnostics
-  ;; Options: "error", "warning", "info", "hint", or "none"
+  ;; Map Perl::Critic severity levels to Emacs diagnostics
   (lsp-perlnavigator-severity1 "error")
   (lsp-perlnavigator-severity2 "warning")
   (lsp-perlnavigator-severity3 "warning")
   (lsp-perlnavigator-severity4 "info")
-  (lsp-perlnavigator-severity5 "hint"))
+  (lsp-perlnavigator-severity5 "hint")
+
+  :config
+  ;; Strip :inlineCompletion nil so TypeScript 7's Go LSP doesn't reject initialize
+  (define-advice lsp--client-capabilities (:filter-return (caps) fix-ts7-inline-completion)
+    "Remove (inlineCompletion . nil) from the textDocument alist for TypeScript 7."
+    (let ((td (alist-get 'textDocument caps)))
+      (when td
+        (setf (alist-get 'textDocument caps)
+              (assq-delete-all 'inlineCompletion (copy-alist td)))))
+    caps)
+  
+  ;; Emmet add-on server
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection
+                     (list (expand-file-name "~/.local/share/pnpm/emmet-ls") "--stdio"))
+    :activation-fn (lsp-activate-on "html" "css" "scss" "less" "javascriptreact" "typescriptreact" "vue")
+    :priority -1
+    :add-on? t
+    :server-id 'emmet-ls))
+
+  ;; TypeScript 7's native Go LSP server
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection
+                     (list (expand-file-name "~/.local/share/pnpm/tsc") "--lsp" "--stdio"))
+    :activation-fn (lsp-activate-on "typescript" "typescriptreact" "javascript" "javascriptreact")
+    :major-modes '(js-mode js2-mode js-ts-mode typescript-mode typescript-ts-mode tsx-ts-mode)
+    :priority 10
+    :server-id 'ts7-native)))
 
 ;; Optional, can run M-x lsp to start LSP manually
 (use-package js2-mode
@@ -51,30 +79,12 @@
          (js2-mode . electric-pair-mode)
          (js2-mode . completion-preview-mode)))
 
-;; 1. Ensure Emacs can find pnpm binaries (needed if you launch GUI Emacs)
+;; Ensure Emacs can find pnpm binaries (needed if you launch GUI Emacs)
 (let ((pnpm-bin (expand-file-name "~/.local/share/pnpm")))
   (setenv "PATH" (concat pnpm-bin path-separator (getenv "PATH")))
   (add-to-list 'exec-path pnpm-bin))
 
-;; 2. Register emmet-ls with lsp-mode
-(with-eval-after-load 'lsp-mode
-  (lsp-register-client
-   (make-lsp-client
-    :new-connection (lsp-stdio-connection '("emmet-ls" "--stdio"))
-    :activation-fn (lsp-activate-on "html" "css" "scss" "less" "javascriptreact" "typescriptreact" "vue")
-    :priority -1          ;; Runs alongside your primary LSP (like html-ls, ts-ls, or css-ls)
-    :add-on? t            ;; Crucial: allows emmet-ls to run simultaneously with other servers
-    :server-id 'emmet-ls))
-  ;; Register TypeScript 7's native Go LSP server
-  (lsp-register-client
-   (make-lsp-client
-    :new-connection (lsp-stdio-connection
-                     (list (expand-file-name "~/.local/share/pnpm/bin/tsc") "--lsp" "--stdio"))
-    :activation-fn (lsp-activate-on "typescript" "typescriptreact" "javascript" "javascriptreact")
-    :priority 1
-    :server-id 'ts7-native)))
-
-;; 3. Start lsp-mode automatically in your web buffers
+;; Start lsp-mode automatically in your web buffers
 (add-hook 'html-mode-hook #'lsp-deferred)
 (add-hook 'css-mode-hook #'lsp-deferred)
 (add-hook 'web-mode-hook #'lsp-deferred)
@@ -148,6 +158,7 @@
 (add-hook 'js-mode-hook 'lsp)
 
 (setq lsp-clangd-binary-path "/usr/bin/clangd-20")
+(setq lsp-clients-clangd-args '("--background-index" "--clang-tidy"))
 
 (eval-after-load 'flycheck
   '(add-hook 'flycheck-mode-hook #'flycheck-irony-setup))
