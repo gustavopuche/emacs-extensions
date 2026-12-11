@@ -52,7 +52,7 @@
        (white		    "#ffffff")
        (selection	    "#ffaa00")
        (foreground	    "#eaeaea")
-       (comment		    "#d6d8d6")
+       (comment		    "Firebrick")
        (executable	    "#ffa0aa")
        (directory	    yellow)
        (modified	    "gold")
@@ -121,6 +121,9 @@
    `(homoglyph ((,class (:background "gold" :foreground "blue" :box (:line-width 1 :color "blue" :style released-button)))))
    ;; Font lock faces
    `(font-lock-builtin-face ((,class (:foreground "#b35caf"))))
+   `(font-lock-commen-face ((,class (:foreground ,comment))))
+   `(font-lock-commen-delimiter-face ((,class (:foreground ,comment))))
+   `(font-lock-doc-face ((,class (:foreground ,comment))))
    `(font-lock-constant-face ((,class (:foreground "deep pink"))))
    `(font-lock-function-name-face ((,class (:foreground ,function))))
    `(font-lock-keyword-face ((,class (:foreground ,keyword))))
@@ -164,6 +167,11 @@
    `(helm-swoop-target-line-face ((,class (:background ,"yellow" :foreground ,"black"))))
    `(helm-swoop-target-word-face ((,class (:background ,"yellow" :foreground ,"black"))))
 
+   ;; js2-mode
+   `(js2-external-variable ((,class (:foreground ,yellow))))
+   `(js2-private-function-call ((,class (:foreground ,variable))))
+   `(js2-private-member ((,class (:foreground ,alert))))
+   
    ;; magit.
    `(magit-diff-file-heading-selection ((,class (:foreground ,yellow))))
    `(magit-diff-hunk-heading ((,class (:foreground ,white))))
